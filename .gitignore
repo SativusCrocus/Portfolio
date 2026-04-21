@@ -28,3 +28,4 @@ dist-ssr
 
 # Claude Code local scratch (plans, session settings)
 .claude/
+.scratch/
