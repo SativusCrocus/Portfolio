@@ -219,7 +219,7 @@ export function Resume() {
           <div className="space-y-4">
             {PROJECTS.map((p, i) => (
               <div key={p.name} className="relative pl-4 border-l border-amber/25">
-                <span className="absolute -left-[5px] top-1 w-[9px] h-[9px] rounded-full bg-amber shadow-[0_0_10px_#F59E0B]" />
+                <span className="absolute -left-[5px] top-1 w-[9px] h-[9px] rounded-full bg-amber shadow-[0_0_10px_#A78BFA]" />
                 <div className="flex items-baseline justify-between gap-4 flex-wrap">
                   <h4 className="font-heading text-[15px] text-amber tracking-wide">
                     {p.name}

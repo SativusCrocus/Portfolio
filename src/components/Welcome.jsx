@@ -26,7 +26,7 @@ function Ring({ radius, thickness, pulseSpeed, pulseOffset, meshRef }) {
     <mesh ref={meshRef} geometry={geometry}>
       <meshStandardMaterial
         color="#000000"
-        emissive="#F59E0B"
+        emissive="#A78BFA"
         emissiveIntensity={2.4}
         transparent
         opacity={0.92}
@@ -172,7 +172,7 @@ export function Welcome() {
       className="fixed inset-0 z-[100] overflow-hidden no-select cursor-pointer"
       style={{
         background:
-          'radial-gradient(ellipse at 50% 50%, rgba(109,40,217,0.12) 0%, rgba(5,5,10,1) 65%), #05050A',
+          'radial-gradient(ellipse 80% 60% at 30% 10%, rgba(139,92,246,0.45) 0%, transparent 55%), radial-gradient(ellipse 65% 55% at 85% 30%, rgba(76,29,149,0.55) 0%, transparent 60%), radial-gradient(ellipse 60% 50% at 50% 105%, rgba(236,72,153,0.30) 0%, transparent 60%), linear-gradient(135deg, #0B0620 0%, #1A0A4A 50%, #2A0F63 100%)',
       }}
     >
       <Canvas
@@ -195,10 +195,10 @@ export function Welcome() {
       >
         <div
           ref={initialsRef}
-          className="relative w-[92px] h-[92px] rounded-full flex items-center justify-center glass-strong glow-amber"
+          className="relative w-[92px] h-[92px] rounded-full flex items-center justify-center glass-strong glass-sheen glow-amber"
           style={{
             boxShadow:
-              '0 0 0 1px rgba(245,158,11,0.55), 0 0 20px rgba(245,158,11,0.45), 0 0 50px rgba(245,158,11,0.25)',
+              '0 0 0 1px rgba(196,181,253,0.60), 0 0 20px rgba(167,139,250,0.50), 0 0 50px rgba(139,92,246,0.30)',
           }}
         >
           <span className="font-heading text-3xl font-bold text-amber text-glow tracking-[0.15em] leading-none pl-1">

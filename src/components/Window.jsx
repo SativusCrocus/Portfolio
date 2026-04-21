@@ -7,11 +7,11 @@ import { useWindowStore } from '../stores/useWindowStore';
 gsap.registerPlugin(Draggable);
 
 const REST_SHADOW =
-  '0 32px 64px rgba(0,0,0,0.9), 0 0 0 1px rgba(245,158,11,0.35), 0 0 24px rgba(245,158,11,0.12)';
+  '0 32px 64px rgba(0,0,0,0.9), 0 0 0 1px rgba(167,139,250,0.30), 0 0 24px rgba(139,92,246,0.18)';
 const ACTIVE_SHADOW =
-  '0 32px 64px rgba(0,0,0,0.9), 0 0 0 1px rgba(245,158,11,0.6), 0 0 40px rgba(245,158,11,0.22)';
+  '0 32px 64px rgba(0,0,0,0.9), 0 0 0 1px rgba(167,139,250,0.60), 0 0 40px rgba(139,92,246,0.30)';
 const DRAG_SHADOW =
-  '0 48px 96px rgba(0,0,0,0.85), 0 0 0 1px rgba(245,158,11,0.7), 0 0 64px rgba(245,158,11,0.5)';
+  '0 48px 96px rgba(0,0,0,0.85), 0 0 0 1px rgba(196,181,253,0.75), 0 0 64px rgba(167,139,250,0.55)';
 
 export function Window({ id, title, icon, children }) {
   const win = useWindowStore((s) => s.windows[id]);
@@ -229,8 +229,12 @@ export function Window({ id, title, icon, children }) {
             type="button"
             onClick={handleClose}
             aria-label="Close window"
-            className="w-3 h-3 rounded-full bg-amber/90 hover:bg-danger flex items-center justify-center transition-colors"
-            style={{ color: '#0A0A15' }}
+            className="w-3 h-3 rounded-full flex items-center justify-center transition-colors"
+            style={{
+              background: 'radial-gradient(circle at 30% 30%, #FF8585, #E23F3F)',
+              boxShadow: '0 0 0 0.5px rgba(0,0,0,0.35), inset 0 0.5px 0 rgba(255,255,255,0.4)',
+              color: '#4A0A0A',
+            }}
           >
             <svg className="w-2 h-2 opacity-0 group-hover:opacity-100" viewBox="0 0 10 10" fill="none" stroke="currentColor">
               <path d="M2.8 2.8 L7.2 7.2 M7.2 2.8 L2.8 7.2" strokeWidth="1.4" strokeLinecap="round" />
@@ -240,8 +244,12 @@ export function Window({ id, title, icon, children }) {
             type="button"
             onClick={handleMinimize}
             aria-label="Minimize window"
-            className="w-3 h-3 rounded-full bg-amber/60 hover:bg-amber flex items-center justify-center transition-colors"
-            style={{ color: '#0A0A15' }}
+            className="w-3 h-3 rounded-full flex items-center justify-center transition-colors"
+            style={{
+              background: 'radial-gradient(circle at 30% 30%, #FFD98A, #E9A42E)',
+              boxShadow: '0 0 0 0.5px rgba(0,0,0,0.35), inset 0 0.5px 0 rgba(255,255,255,0.4)',
+              color: '#3A2A05',
+            }}
           >
             <svg className="w-2 h-2 opacity-0 group-hover:opacity-100" viewBox="0 0 10 10" fill="none" stroke="currentColor">
               <path d="M2 5 L8 5" strokeWidth="1.4" strokeLinecap="round" />
@@ -251,8 +259,12 @@ export function Window({ id, title, icon, children }) {
             type="button"
             onClick={handleMaximize}
             aria-label="Maximize window"
-            className="w-3 h-3 rounded-full bg-amber/40 hover:bg-amber flex items-center justify-center transition-colors"
-            style={{ color: '#0A0A15' }}
+            className="w-3 h-3 rounded-full flex items-center justify-center transition-colors"
+            style={{
+              background: 'radial-gradient(circle at 30% 30%, #8EE78A, #2CB22F)',
+              boxShadow: '0 0 0 0.5px rgba(0,0,0,0.35), inset 0 0.5px 0 rgba(255,255,255,0.4)',
+              color: '#063A0A',
+            }}
           >
             <svg className="w-2 h-2 opacity-0 group-hover:opacity-100" viewBox="0 0 10 10" fill="none" stroke="currentColor">
               <rect x="2.5" y="2.5" width="5" height="5" strokeWidth="1.4" strokeLinejoin="round" />

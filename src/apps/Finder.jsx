@@ -18,7 +18,7 @@ const FALLBACK_REPOS = [
 ];
 
 const LANGUAGE_COLORS = {
-  JavaScript: '#F59E0B',
+  JavaScript: '#F7DF1E',
   TypeScript: '#3178C6',
   GLSL: '#8B5CF6',
   Rust: '#DEA584',
@@ -99,18 +99,18 @@ function FolderCell({ repo, onClick, onRef }) {
         aria-hidden
         className="absolute inset-0 rounded-lg pointer-events-none"
         style={{
-          boxShadow: '0 0 22px rgba(245,158,11,0.55), inset 0 0 14px rgba(245,158,11,0.25)',
+          boxShadow: '0 0 22px rgba(167,139,250,0.60), inset 0 0 14px rgba(139,92,246,0.30)',
           opacity: 0,
         }}
       />
-      <FolderIcon className="w-14 h-12 text-amber drop-shadow-[0_0_6px_rgba(245,158,11,0.55)]" />
+      <FolderIcon className="w-14 h-12 text-amber drop-shadow-[0_0_6px_rgba(167,139,250,0.60)]" />
       <div className="w-full text-center">
         <p className="font-mono text-[11px] truncate text-amber/95">{repo.name}</p>
         {repo.language && (
           <p className="font-mono text-[9px] tracking-[0.15em] uppercase mt-0.5 flex items-center justify-center gap-1 text-amber/55">
             <span
               className="w-[6px] h-[6px] rounded-full"
-              style={{ background: LANGUAGE_COLORS[repo.language] ?? '#F59E0B' }}
+              style={{ background: LANGUAGE_COLORS[repo.language] ?? '#A78BFA' }}
             />
             {repo.language}
           </p>
@@ -227,7 +227,7 @@ export function Finder() {
     <div className="h-full flex text-amber">
       <aside
         className="w-44 shrink-0 h-full overflow-y-auto border-r border-amber/10 py-3 pr-1"
-        style={{ background: 'rgba(5, 5, 10, 0.45)' }}
+        style={{ background: 'rgba(11, 6, 32, 0.45)' }}
       >
         {SIDEBAR.map((group) => (
           <div key={group.section} className="mb-3">
@@ -260,7 +260,7 @@ export function Finder() {
       <div className="flex-1 min-w-0 h-full flex flex-col">
         <div
           className="shrink-0 flex items-center gap-3 px-4 h-9 border-b border-amber/10 font-mono text-[10.5px]"
-          style={{ background: 'rgba(15, 15, 26, 0.55)' }}
+          style={{ background: 'rgba(20, 10, 52, 0.55)' }}
         >
           <span className="text-amber/40 tracking-[0.2em] uppercase">Path</span>
           <span className="text-amber/55">/</span>

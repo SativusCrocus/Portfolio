@@ -19,8 +19,8 @@ function InputShell({ children }) {
     if (!wrapRef.current) return;
     gsap.to(wrapRef.current, {
       '--glow-alpha': 0.7,
-      borderColor: 'rgba(245,158,11,0.7)',
-      boxShadow: '0 0 0 1px rgba(245,158,11,0.35), 0 0 18px rgba(245,158,11,0.3)',
+      borderColor: 'rgba(167,139,250,0.75)',
+      boxShadow: '0 0 0 1px rgba(167,139,250,0.40), 0 0 18px rgba(139,92,246,0.35)',
       duration: 0.25,
       ease: 'power2.out',
     });
@@ -28,8 +28,8 @@ function InputShell({ children }) {
   const handleBlur = () => {
     if (!wrapRef.current) return;
     gsap.to(wrapRef.current, {
-      borderColor: 'rgba(245,158,11,0.32)',
-      boxShadow: '0 0 0 1px rgba(245,158,11,0)',
+      borderColor: 'rgba(167,139,250,0.35)',
+      boxShadow: '0 0 0 1px rgba(167,139,250,0)',
       duration: 0.3,
       ease: 'power2.out',
     });
@@ -39,8 +39,8 @@ function InputShell({ children }) {
       ref={wrapRef}
       className="rounded-md"
       style={{
-        border: '1px solid rgba(245,158,11,0.32)',
-        background: 'rgba(8, 8, 15, 0.55)',
+        border: '1px solid rgba(167,139,250,0.35)',
+        background: 'rgba(20, 12, 48, 0.55)',
         transition: 'background 0.2s',
       }}
       onFocusCapture={handleFocus}
@@ -66,7 +66,8 @@ function ParticleBurst({ trigger, origin }) {
         const angle = (i / PARTICLE_COUNT) * Math.PI * 2 + Math.random() * 0.3;
         const dist = 90 + Math.random() * 80;
         const size = 3 + Math.random() * 5;
-        const hue = Math.random() < 0.5 ? '#F59E0B' : '#FCD34D';
+        const hues = ['#A78BFA', '#DDD6FE', '#EC4899', '#60A5FA'];
+        const hue = hues[Math.floor(Math.random() * hues.length)];
         const duration = 0.7 + Math.random() * 0.5;
         return (
           <Particle

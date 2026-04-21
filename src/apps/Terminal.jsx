@@ -264,7 +264,7 @@ export function Terminal() {
   return (
     <div
       className="h-full flex flex-col text-amber font-mono text-[12.5px]"
-      style={{ background: 'rgba(5, 5, 10, 0.55)' }}
+      style={{ background: 'rgba(11, 6, 32, 0.55)' }}
       onClick={focus}
     >
       <div className="shrink-0 px-3 py-1.5 border-b border-amber/10 flex items-center gap-2">

@@ -149,10 +149,10 @@ export function Dock() {
       className="fixed left-1/2 -translate-x-1/2 bottom-4 z-40 no-select"
     >
       <div
-        className="relative flex items-end gap-3 px-3 pt-3 pb-2 rounded-2xl glass-strong"
+        className="relative flex items-end gap-3 px-3 pt-3 pb-2 rounded-2xl glass-strong glass-sheen"
         style={{
           boxShadow:
-            '0 24px 60px rgba(0,0,0,0.8), 0 0 0 1px rgba(245,158,11,0.18), inset 0 1px 0 rgba(245,158,11,0.2)',
+            '0 24px 60px rgba(0,0,0,0.8), 0 0 0 1px rgba(167,139,250,0.25), inset 0 1px 0 rgba(255,255,255,0.14)',
         }}
       >
         {DOCK_ITEMS.map((item, i) => {
@@ -173,14 +173,15 @@ export function Dock() {
                 type="button"
                 aria-label={label}
                 onClick={() => handleClick(i)}
-                className="relative w-12 h-12 flex items-center justify-center rounded-xl text-amber will-change-transform"
+                className="relative w-12 h-12 flex items-center justify-center rounded-xl text-amber-glow will-change-transform"
                 style={{
                   transformOrigin: 'center bottom',
                   transition: SPRING_TRANSITION,
                   background:
-                    'linear-gradient(155deg, rgba(245,158,11,0.18) 0%, rgba(109,40,217,0.08) 65%, rgba(245,158,11,0.05) 100%)',
-                  border: '1px solid rgba(245,158,11,0.32)',
-                  backdropFilter: 'blur(6px)',
+                    'linear-gradient(155deg, rgba(196,181,253,0.28) 0%, rgba(139,92,246,0.18) 50%, rgba(236,72,153,0.12) 100%)',
+                  border: '1px solid rgba(167,139,250,0.38)',
+                  backdropFilter: 'blur(10px) saturate(180%)',
+                  boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.18)',
                 }}
               >
                 <span
@@ -188,7 +189,7 @@ export function Dock() {
                   className="absolute inset-0 rounded-xl pointer-events-none"
                   style={{
                     boxShadow:
-                      '0 0 18px #F59E0B, 0 0 44px rgba(245,158,11,0.65), inset 0 0 12px rgba(245,158,11,0.35)',
+                      '0 0 18px #A78BFA, 0 0 44px rgba(167,139,250,0.70), inset 0 0 12px rgba(196,181,253,0.40)',
                     opacity: 0,
                     transition: GLOW_TRANSITION,
                   }}
@@ -200,7 +201,7 @@ export function Dock() {
                 aria-hidden="true"
                 className={`mt-1 h-[4px] w-[4px] rounded-full transition-all duration-300 ${
                   openAppIds.has(id)
-                    ? 'bg-amber shadow-[0_0_8px_#F59E0B,0_0_14px_rgba(245,158,11,0.6)] opacity-100 scale-100'
+                    ? 'bg-amber-glow shadow-[0_0_8px_#A78BFA,0_0_14px_rgba(167,139,250,0.65)] opacity-100 scale-100'
                     : 'bg-amber/60 opacity-0 scale-75'
                 }`}
               />

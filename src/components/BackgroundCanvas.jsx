@@ -102,16 +102,21 @@ const NebulaMaterial = shaderMaterial(
       float band = sin(uv.y * 3.5 + u_time * 0.12 + n * 1.4) * 0.5 + 0.5;
       band = smoothstep(0.55, 1.0, band) * 0.6;
 
-      vec3 violet = vec3(0.427, 0.157, 0.851);
-      vec3 amber  = vec3(0.961, 0.620, 0.043);
-      vec3 silk   = vec3(0.988, 0.827, 0.263); // amber-glow highlight
-      vec3 base = mix(violet * 0.35, amber * 0.95, smoothstep(0.4, 0.8, n));
-      base += silk * cursorGlow;
-      base += amber * band * 0.35;
-      vec3 color = base * n * 1.3 * falloff;
+      // Liquid Glass multicolor palette — deep indigo, vibrant violet,
+      // magenta highlight, azure accent for the dark + purple appearance.
+      vec3 indigo  = vec3(0.086, 0.043, 0.227); // #160B3A
+      vec3 violet  = vec3(0.545, 0.361, 0.965); // #8B5CF6
+      vec3 magenta = vec3(0.925, 0.282, 0.600); // #EC4899
+      vec3 azure   = vec3(0.376, 0.647, 0.980); // #60A5FA
+      vec3 lavender= vec3(0.863, 0.839, 0.996); // #DDD6FE
+      vec3 base = mix(indigo * 0.9, violet, smoothstep(0.32, 0.78, n));
+      base = mix(base, magenta, smoothstep(0.55, 0.95, n) * 0.55);
+      base += azure * band * 0.28;
+      base += lavender * cursorGlow;
+      vec3 color = base * n * 1.45 * falloff;
 
       // Alpha = nebula density * falloff, capped higher for richer presence
-      float a = clamp(n * 0.22 * falloff + cursorGlow * 0.15 + band * 0.1, 0.0, 0.5);
+      float a = clamp(n * 0.30 * falloff + cursorGlow * 0.18 + band * 0.14, 0.0, 0.6);
       gl_FragColor = vec4(color, a);
     }
   `
@@ -182,7 +187,7 @@ function GodRayBeacon() {
   return (
     <mesh position={[0, 4.5, -20]}>
       <sphereGeometry args={[0.35, 24, 24]} />
-      <meshBasicMaterial color="#F59E0B" toneMapped={false} />
+      <meshBasicMaterial color="#DDD6FE" toneMapped={false} />
     </mesh>
   );
 }
@@ -248,34 +253,34 @@ function DesktopHero({ mouseRef }) {
         <mesh ref={coreRef}>
           <sphereGeometry args={[0.48, 48, 48]} />
           <meshStandardMaterial
-            color="#0A0A15"
-            emissive="#FCD34D"
-            emissiveIntensity={3.2}
-            roughness={0.2}
-            metalness={0.4}
+            color="#140A33"
+            emissive="#DDD6FE"
+            emissiveIntensity={3.4}
+            roughness={0.18}
+            metalness={0.55}
             toneMapped={false}
           />
         </mesh>
 
-        {/* Orbital rings — three interlocking tori */}
-        <OrbitalRing radius={1.05} tilt={[Math.PI / 2.2, 0, 0]} speed={0.35} color="#F59E0B" opacity={0.7} />
-        <OrbitalRing radius={1.45} tilt={[Math.PI / 2.7, Math.PI / 3, 0]} speed={-0.25} color="#FCD34D" opacity={0.55} />
-        <OrbitalRing radius={1.85} tilt={[Math.PI / 3.3, -Math.PI / 3, 0]} speed={0.18} color="#F59E0B" opacity={0.4} />
+        {/* Orbital rings — multicolor Liquid Glass reflections */}
+        <OrbitalRing radius={1.05} tilt={[Math.PI / 2.2, 0, 0]} speed={0.35} color="#A78BFA" opacity={0.75} />
+        <OrbitalRing radius={1.45} tilt={[Math.PI / 2.7, Math.PI / 3, 0]} speed={-0.25} color="#EC4899" opacity={0.55} />
+        <OrbitalRing radius={1.85} tilt={[Math.PI / 3.3, -Math.PI / 3, 0]} speed={0.18} color="#60A5FA" opacity={0.45} />
 
         {/* Outer wireframe icosahedron */}
         <mesh ref={shellRef}>
           <icosahedronGeometry args={[2.6, 1]} />
-          <meshBasicMaterial color="#F59E0B" wireframe transparent opacity={0.14} toneMapped={false} />
+          <meshBasicMaterial color="#A78BFA" wireframe transparent opacity={0.16} toneMapped={false} />
         </mesh>
 
         {/* Inner secondary shell */}
         <mesh rotation={[Math.PI / 5, Math.PI / 4, 0]}>
           <octahedronGeometry args={[0.9, 0]} />
-          <meshBasicMaterial color="#FCD34D" wireframe transparent opacity={0.22} toneMapped={false} />
+          <meshBasicMaterial color="#DDD6FE" wireframe transparent opacity={0.24} toneMapped={false} />
         </mesh>
 
         {/* Point-light glow on core */}
-        <pointLight color="#F59E0B" intensity={1.8} distance={6} decay={2} />
+        <pointLight color="#A78BFA" intensity={2.0} distance={6} decay={2} />
       </Float>
     </group>
   );
@@ -298,16 +303,16 @@ function MouseTracker({ mouseRef }) {
 function Scene({ mouseRef }) {
   return (
     <>
-      <color attach="background" args={['#05050A']} />
-      <ambientLight intensity={0.18} />
+      <color attach="background" args={['#0A0620']} />
+      <ambientLight intensity={0.20} />
       <Nebula mouseRef={mouseRef} />
       <StarField mouseRef={mouseRef} />
       <DesktopHero mouseRef={mouseRef} />
       <Sparkles
         count={LOW_POWER ? 60 : 140}
-        size={1.25}
+        size={1.35}
         speed={0.32}
-        color="#F59E0B"
+        color="#DDD6FE"
         scale={[28, 16, 14]}
         opacity={0.9}
       />

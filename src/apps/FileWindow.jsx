@@ -1,7 +1,7 @@
 import { useAudioStore } from '../stores/useAudioStore';
 
 const LANGUAGE_COLORS = {
-  JavaScript: '#F59E0B',
+  JavaScript: '#F7DF1E',
   TypeScript: '#3178C6',
   GLSL: '#8B5CF6',
   Rust: '#DEA584',
@@ -34,7 +34,7 @@ export function FileWindow({ payload }) {
   }
 
   const repo = payload;
-  const languageColor = LANGUAGE_COLORS[repo.language] ?? '#F59E0B';
+  const languageColor = LANGUAGE_COLORS[repo.language] ?? '#A78BFA';
   const viewCodeUrl = repo.html_url ?? `https://github.com/SativusCrocus/${repo.name}`;
   const liveDemoUrl = repo.homepage && repo.homepage.length > 0 ? repo.homepage : null;
   const updated = formatDate(repo.updated_at || repo.pushed_at);
@@ -50,7 +50,7 @@ export function FileWindow({ payload }) {
     <div className="h-full flex flex-col text-amber">
       <div
         className="shrink-0 flex items-center gap-3 px-5 py-4 border-b border-amber/10"
-        style={{ background: 'rgba(10, 10, 20, 0.55)' }}
+        style={{ background: 'rgba(16, 10, 40, 0.55)' }}
       >
         <svg viewBox="0 0 28 34" fill="none" stroke="currentColor" className="w-8 h-10 text-amber glow-amber">
           <path d="M4 2 L18 2 L24 8 L24 32 L4 32 Z" strokeWidth="1.5" strokeLinejoin="round" />
@@ -110,7 +110,7 @@ export function FileWindow({ payload }) {
             onClick={() => handleCTA(viewCodeUrl)}
             className="group inline-flex items-center gap-2 px-4 py-2 rounded border border-amber/60 text-amber tracking-[0.2em] uppercase text-[11px] transition duration-200 hover:bg-amber/10"
             style={{ transition: 'filter 0.2s ease-out, box-shadow 0.2s ease-out' }}
-            onMouseEnter={(e) => { e.currentTarget.style.filter = 'drop-shadow(0 0 10px #F59E0B) drop-shadow(0 0 24px rgba(245,158,11,0.55))'; }}
+            onMouseEnter={(e) => { e.currentTarget.style.filter = 'drop-shadow(0 0 10px #A78BFA) drop-shadow(0 0 24px rgba(167,139,250,0.60))'; }}
             onMouseLeave={(e) => { e.currentTarget.style.filter = ''; }}
           >
             <svg className="w-3.5 h-3.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
@@ -130,7 +130,7 @@ export function FileWindow({ payload }) {
                 : 'border-amber/20 text-amber/35 cursor-not-allowed'
             }`}
             style={{ transition: 'filter 0.2s ease-out, box-shadow 0.2s ease-out' }}
-            onMouseEnter={(e) => { if (liveDemoUrl) e.currentTarget.style.filter = 'drop-shadow(0 0 10px #F59E0B) drop-shadow(0 0 24px rgba(245,158,11,0.55))'; }}
+            onMouseEnter={(e) => { if (liveDemoUrl) e.currentTarget.style.filter = 'drop-shadow(0 0 10px #A78BFA) drop-shadow(0 0 24px rgba(167,139,250,0.60))'; }}
             onMouseLeave={(e) => { e.currentTarget.style.filter = ''; }}
           >
             <svg className="w-3.5 h-3.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">

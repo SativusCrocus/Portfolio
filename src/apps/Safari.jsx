@@ -124,7 +124,7 @@ function ContributionGrid() {
         <div
           key={i}
           className="rounded-[1px]"
-          style={{ background: `rgba(245, 158, 11, ${alpha})` }}
+          style={{ background: `rgba(167, 139, 250, ${alpha})` }}
         />
       ))}
     </div>
@@ -186,7 +186,7 @@ export function Safari() {
   return (
     <div ref={rootRef} className="h-full flex flex-col text-amber no-select">
       <header className="shrink-0 flex items-center gap-1.5 px-3 py-2 border-b border-amber/15"
-        style={{ background: 'rgba(5, 5, 10, 0.55)' }}
+        style={{ background: 'rgba(11, 6, 32, 0.55)' }}
       >
         <BrowserButton onClick={fileClick} label="Back">
           <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
@@ -207,7 +207,7 @@ export function Safari() {
 
         <div
           className="flex-1 mx-2 flex items-center gap-2 px-3 h-7 rounded-full border border-amber/25"
-          style={{ background: 'rgba(15, 15, 26, 0.65)' }}
+          style={{ background: 'rgba(20, 10, 52, 0.65)' }}
         >
           <svg className="w-3 h-3 text-amber/60 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor">
             <rect x="4" y="9" width="12" height="8" rx="1.2" strokeWidth="1.5" />
@@ -236,7 +236,7 @@ export function Safari() {
             className="w-20 h-20 rounded-full flex items-center justify-center shrink-0 glass-strong"
             style={{
               boxShadow:
-                '0 0 0 1px rgba(245,158,11,0.55), 0 0 24px rgba(245,158,11,0.4), 0 0 48px rgba(245,158,11,0.2)',
+                '0 0 0 1px rgba(167,139,250,0.60), 0 0 24px rgba(139,92,246,0.45), 0 0 48px rgba(236,72,153,0.25)',
             }}
           >
             <span className="font-heading text-2xl font-bold text-amber text-glow tracking-wider pl-1">
@@ -339,7 +339,7 @@ export function Safari() {
                   <span
                     key={i}
                     className="w-2 h-2 rounded-[1px]"
-                    style={{ background: `rgba(245,158,11,${a})` }}
+                    style={{ background: `rgba(167,139,250,${a})` }}
                   />
                 ))}
                 <span>More</span>
