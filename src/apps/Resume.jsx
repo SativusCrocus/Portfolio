@@ -1,3 +1,5 @@
+import { useEffect, useRef } from 'react';
+import gsap from 'gsap';
 import { useAudioStore } from '../stores/useAudioStore';
 import { useWindowStore } from '../stores/useWindowStore';
 
@@ -96,6 +98,32 @@ function SkillTag({ children }) {
 export function Resume() {
   const playSound = useAudioStore((s) => s.playSound);
   const openWindow = useWindowStore((s) => s.open);
+  const rootRef = useRef(null);
+
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    const sections = root.querySelectorAll('section');
+    const ctx = gsap.context(() => {
+      gsap.from(sections, {
+        y: 16,
+        opacity: 0,
+        duration: 0.55,
+        ease: 'expo.out',
+        stagger: 0.08,
+        delay: 0.18,
+        clearProps: 'transform,opacity',
+      });
+      gsap.from(root.querySelector('header'), {
+        y: 10,
+        opacity: 0,
+        duration: 0.5,
+        ease: 'expo.out',
+        clearProps: 'transform,opacity',
+      });
+    }, root);
+    return () => ctx.revert();
+  }, []);
 
   const openFinder = () => {
     playSound('windowOpen');
@@ -113,7 +141,7 @@ export function Resume() {
   };
 
   return (
-    <div className="h-full overflow-auto">
+    <div ref={rootRef} className="h-full overflow-auto">
       <article className="px-8 py-7 text-amber max-w-3xl mx-auto">
         <header className="flex items-start justify-between gap-6 mb-6 flex-wrap">
           <div>

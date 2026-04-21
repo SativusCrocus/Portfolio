@@ -23,13 +23,18 @@ const MAX_SCALE = 1.7;
 const MAX_LIFT = 10;
 
 const SPRING_TRANSITION =
-  'transform 0.2s cubic-bezier(0.22, 1, 0.36, 1)';
-const GLOW_TRANSITION = 'opacity 0.22s ease-out';
-const TOOLTIP_TRANSITION = 'opacity 0.15s ease-out';
+  'transform 0.28s cubic-bezier(0.16, 1, 0.3, 1)';
+const GLOW_TRANSITION = 'opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1)';
+const TOOLTIP_TRANSITION = 'opacity 0.18s cubic-bezier(0.16, 1, 0.3, 1)';
 
 export function Dock() {
   const playSound = useAudioStore((s) => s.playSound);
   const openWindow = useWindowStore((s) => s.open);
+  const openAppIds = useWindowStore((s) => {
+    const ids = new Set();
+    Object.values(s.windows).forEach((w) => { if (w.appId) ids.add(w.appId); });
+    return ids;
+  });
 
   const btnRefs = useRef([]);
   const glowRefs = useRef([]);
@@ -193,7 +198,11 @@ export function Dock() {
 
               <span
                 aria-hidden="true"
-                className="mt-1 h-[3px] w-[3px] rounded-full bg-amber/60 opacity-0"
+                className={`mt-1 h-[4px] w-[4px] rounded-full transition-all duration-300 ${
+                  openAppIds.has(id)
+                    ? 'bg-amber shadow-[0_0_8px_#F59E0B,0_0_14px_rgba(245,158,11,0.6)] opacity-100 scale-100'
+                    : 'bg-amber/60 opacity-0 scale-75'
+                }`}
               />
             </div>
           );

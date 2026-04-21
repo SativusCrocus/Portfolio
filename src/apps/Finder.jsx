@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { useAudioStore } from '../stores/useAudioStore';
 import { useWindowStore } from '../stores/useWindowStore';
 import { useLocationStore } from '../stores/useLocationStore';
+import { useAnimatedCount } from '../hooks/useAnimatedCount';
 
 const GITHUB_USER = 'SativusCrocus';
 const GITHUB_API = `https://api.github.com/users/${GITHUB_USER}/repos?per_page=100&sort=updated`;
@@ -219,6 +220,8 @@ export function Finder() {
 
   const repos = state.status === 'success' ? state.repos : state.repos;
   const showRepos = state.status !== 'loading';
+  const countTarget = state.status === 'loading' ? 0 : repos.length;
+  const animatedCount = useAnimatedCount(countTarget, { duration: 900 });
 
   return (
     <div className="h-full flex text-amber">
@@ -270,8 +273,8 @@ export function Finder() {
             </span>
           ))}
           <span className="flex-1" />
-          <span className="text-amber/45 tracking-widest">
-            {state.status === 'loading' ? '…' : `${repos.length} items`}
+          <span className="text-amber/45 tracking-widest tabular-nums">
+            {state.status === 'loading' ? '…' : `${animatedCount} items`}
           </span>
         </div>
 

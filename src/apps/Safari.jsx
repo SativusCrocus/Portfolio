@@ -1,6 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
 import { useAudioStore } from '../stores/useAudioStore';
 import { useWindowStore } from '../stores/useWindowStore';
+import { useAnimatedCount } from '../hooks/useAnimatedCount';
 
 const PROFILE_URL = 'github.com/SativusCrocus';
 
@@ -144,6 +146,28 @@ export function Safari() {
 
   const [activeTab, setActiveTab] = useState('Overview');
 
+  const repoCount = useAnimatedCount(28, { duration: 1100 });
+  const yearCount = useAnimatedCount(2026, { duration: 1400, delay: 80 });
+
+  const rootRef = useRef(null);
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    const ctx = gsap.context(() => {
+      const targets = root.querySelectorAll('[data-reveal]');
+      gsap.from(targets, {
+        y: 14,
+        opacity: 0,
+        duration: 0.55,
+        ease: 'expo.out',
+        stagger: 0.07,
+        delay: 0.12,
+        clearProps: 'transform,opacity',
+      });
+    }, root);
+    return () => ctx.revert();
+  }, []);
+
   const fileClick = () => playSound('fileClick');
 
   const openFinder = () => {
@@ -160,7 +184,7 @@ export function Safari() {
   };
 
   return (
-    <div className="h-full flex flex-col text-amber no-select">
+    <div ref={rootRef} className="h-full flex flex-col text-amber no-select">
       <header className="shrink-0 flex items-center gap-1.5 px-3 py-2 border-b border-amber/15"
         style={{ background: 'rgba(5, 5, 10, 0.55)' }}
       >
@@ -207,7 +231,7 @@ export function Safari() {
       </header>
 
       <div className="flex-1 min-h-0 overflow-auto">
-        <section className="px-5 pt-6 pb-5 flex items-start gap-5 border-b border-amber/10">
+        <section data-reveal className="px-5 pt-6 pb-5 flex items-start gap-5 border-b border-amber/10">
           <div
             className="w-20 h-20 rounded-full flex items-center justify-center shrink-0 glass-strong"
             style={{
@@ -249,17 +273,17 @@ export function Safari() {
               </button>
 
               <div className="flex items-center gap-4 text-[10px] tracking-[0.15em] uppercase text-amber/55 font-mono ml-1">
-                <span><span className="text-amber">28</span>&nbsp;public&nbsp;repos</span>
+                <span><span className="text-amber tabular-nums">{repoCount}</span>&nbsp;public&nbsp;repos</span>
                 <span className="text-amber/30">·</span>
                 <span>Remote</span>
                 <span className="text-amber/30">·</span>
-                <span>2026</span>
+                <span className="text-amber tabular-nums">{yearCount}</span>
               </div>
             </div>
           </div>
         </section>
 
-        <nav className="flex gap-1 px-5 border-b border-amber/10 overflow-x-auto">
+        <nav data-reveal className="flex gap-1 px-5 border-b border-amber/10 overflow-x-auto">
           {TABS.map((tab) => (
             <button
               key={tab}
@@ -281,7 +305,7 @@ export function Safari() {
 
         {activeTab === 'Overview' && (
           <>
-            <section className="px-5 py-5">
+            <section data-reveal className="px-5 py-5">
               <div className="flex items-center justify-between mb-3">
                 <h2 className="font-heading text-xs tracking-[0.3em] uppercase text-amber">
                   Pinned
@@ -302,7 +326,7 @@ export function Safari() {
               </div>
             </section>
 
-            <section className="px-5 pb-6">
+            <section data-reveal className="px-5 pb-6">
               <h2 className="font-heading text-xs tracking-[0.3em] uppercase text-amber mb-3">
                 Contributions · Last Year
               </h2>

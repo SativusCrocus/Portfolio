@@ -44,20 +44,39 @@ export function Window({ id, title, icon, children }) {
     setRotY.current = gsap.quickTo(el, 'rotationY', { duration: 0.12, ease: 'power2.out' });
 
     if (win && win.origin && typeof win.origin.x === 'number' && typeof win.origin.y === 'number') {
+      // File windows: scale from the click origin on Finder
       const rect = el.getBoundingClientRect();
       const originX = Math.max(0, Math.min(rect.width,  win.origin.x - rect.left));
       const originY = Math.max(0, Math.min(rect.height, win.origin.y - rect.top));
       gsap.set(el, { transformOrigin: `${originX}px ${originY}px` });
       gsap.fromTo(
         el,
-        { scale: 0.1, opacity: 0.25 },
+        { scale: 0.12, opacity: 0.2, filter: 'blur(10px)' },
         {
           scale: 1,
           opacity: 1,
-          duration: 0.45,
-          ease: 'power3.out',
+          filter: 'blur(0px)',
+          duration: 0.55,
+          ease: 'expo.out',
           onComplete: () => {
-            gsap.set(el, { transformOrigin: '50% 50%' });
+            gsap.set(el, { transformOrigin: '50% 50%', clearProps: 'filter' });
+          },
+        }
+      );
+    } else {
+      // Default silky open: gentle upward scale with a soft blur-in
+      gsap.fromTo(
+        el,
+        { scale: 0.94, opacity: 0, y: 12, filter: 'blur(6px)' },
+        {
+          scale: 1,
+          opacity: 1,
+          y: 0,
+          filter: 'blur(0px)',
+          duration: 0.55,
+          ease: 'expo.out',
+          onComplete: () => {
+            gsap.set(el, { clearProps: 'filter' });
           },
         }
       );
@@ -147,12 +166,32 @@ export function Window({ id, title, icon, children }) {
   const handleClose = (e) => {
     stop(e);
     playSound('windowClose');
-    close(id);
+    const el = wrapperRef.current;
+    if (!el) { close(id); return; }
+    gsap.to(el, {
+      scale: 0.9,
+      opacity: 0,
+      y: -8,
+      filter: 'blur(6px)',
+      duration: 0.28,
+      ease: 'power2.in',
+      onComplete: () => close(id),
+    });
   };
   const handleMinimize = (e) => {
     stop(e);
     playSound('windowClose');
-    minimize(id);
+    const el = wrapperRef.current;
+    if (!el) { minimize(id); return; }
+    gsap.to(el, {
+      scale: 0.82,
+      opacity: 0,
+      y: 40,
+      filter: 'blur(4px)',
+      duration: 0.32,
+      ease: 'power2.in',
+      onComplete: () => minimize(id),
+    });
   };
   const handleMaximize = (e) => {
     stop(e);

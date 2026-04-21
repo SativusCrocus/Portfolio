@@ -1,7 +1,7 @@
 import { useMemo, useRef, useEffect } from 'react';
 import * as THREE from 'three';
 import { Canvas, extend, useFrame, useThree } from '@react-three/fiber';
-import { Stars, Sparkles, shaderMaterial } from '@react-three/drei';
+import { Stars, Sparkles, shaderMaterial, Float } from '@react-three/drei';
 import {
   EffectComposer,
   Bloom,
@@ -90,13 +90,28 @@ const NebulaMaterial = shaderMaterial(
       float r = length(centered);
       float falloff = 1.0 - smoothstep(0.2, 0.9, r);
 
+      // Cursor-reactive bright spot — silk brightness
+      vec2 mpos = u_mouse;
+      mpos.x *= aspect;
+      vec2 uvA = uv;
+      uvA.x *= aspect;
+      float d = length(uvA - mpos);
+      float cursorGlow = smoothstep(0.35, 0.0, d) * 0.35;
+
+      // Aurora band sweeping across, driven by time
+      float band = sin(uv.y * 3.5 + u_time * 0.12 + n * 1.4) * 0.5 + 0.5;
+      band = smoothstep(0.55, 1.0, band) * 0.6;
+
       vec3 violet = vec3(0.427, 0.157, 0.851);
       vec3 amber  = vec3(0.961, 0.620, 0.043);
+      vec3 silk   = vec3(0.988, 0.827, 0.263); // amber-glow highlight
       vec3 base = mix(violet * 0.35, amber * 0.95, smoothstep(0.4, 0.8, n));
-      vec3 color = base * n * 1.25 * falloff;
+      base += silk * cursorGlow;
+      base += amber * band * 0.35;
+      vec3 color = base * n * 1.3 * falloff;
 
-      // Alpha = nebula density * falloff, capped
-      float a = clamp(n * 0.18 * falloff, 0.0, 0.35);
+      // Alpha = nebula density * falloff, capped higher for richer presence
+      float a = clamp(n * 0.22 * falloff + cursorGlow * 0.15 + band * 0.1, 0.0, 0.5);
       gl_FragColor = vec4(color, a);
     }
   `
@@ -172,6 +187,100 @@ function GodRayBeacon() {
   );
 }
 
+function OrbitalRing({ radius, tilt, speed, color, opacity = 0.55 }) {
+  const ref = useRef(null);
+  const geometry = useMemo(
+    () => new THREE.TorusGeometry(radius, 0.02, 16, 200),
+    [radius]
+  );
+  useFrame((state) => {
+    const t = state.clock.elapsedTime;
+    if (ref.current) ref.current.rotation.z = t * speed;
+  });
+  return (
+    <mesh ref={ref} rotation={tilt} geometry={geometry}>
+      <meshStandardMaterial
+        color="#000"
+        emissive={color}
+        emissiveIntensity={2.4}
+        transparent
+        opacity={opacity}
+        toneMapped={false}
+      />
+    </mesh>
+  );
+}
+
+function DesktopHero({ mouseRef }) {
+  const groupRef = useRef(null);
+  const coreRef = useRef(null);
+  const shellRef = useRef(null);
+
+  useFrame((state, delta) => {
+    const g = groupRef.current;
+    if (!g) return;
+    const t = state.clock.elapsedTime;
+    g.rotation.y = t * 0.12;
+    g.rotation.x = Math.sin(t * 0.15) * 0.18;
+
+    // Mouse parallax
+    const m = mouseRef.current;
+    const targetX = (m.x - 0.5) * 0.9;
+    const targetY = (m.y - 0.5) * 0.6;
+    g.position.x += (targetX - g.position.x) * Math.min(1, delta * 2.4);
+    g.position.y += (targetY - g.position.y) * Math.min(1, delta * 2.4);
+
+    if (coreRef.current) {
+      const pulse = 1 + Math.sin(t * 1.6) * 0.04;
+      coreRef.current.scale.setScalar(pulse);
+      coreRef.current.material.emissiveIntensity = 3.2 + Math.sin(t * 1.3) * 0.5;
+    }
+    if (shellRef.current) {
+      shellRef.current.rotation.x = -t * 0.07;
+      shellRef.current.rotation.y = t * 0.09;
+    }
+  });
+
+  return (
+    <group ref={groupRef} position={[0, -0.2, -2.5]}>
+      <Float speed={0.6} rotationIntensity={0.3} floatIntensity={0.6}>
+        {/* Core nucleus */}
+        <mesh ref={coreRef}>
+          <sphereGeometry args={[0.48, 48, 48]} />
+          <meshStandardMaterial
+            color="#0A0A15"
+            emissive="#FCD34D"
+            emissiveIntensity={3.2}
+            roughness={0.2}
+            metalness={0.4}
+            toneMapped={false}
+          />
+        </mesh>
+
+        {/* Orbital rings — three interlocking tori */}
+        <OrbitalRing radius={1.05} tilt={[Math.PI / 2.2, 0, 0]} speed={0.35} color="#F59E0B" opacity={0.7} />
+        <OrbitalRing radius={1.45} tilt={[Math.PI / 2.7, Math.PI / 3, 0]} speed={-0.25} color="#FCD34D" opacity={0.55} />
+        <OrbitalRing radius={1.85} tilt={[Math.PI / 3.3, -Math.PI / 3, 0]} speed={0.18} color="#F59E0B" opacity={0.4} />
+
+        {/* Outer wireframe icosahedron */}
+        <mesh ref={shellRef}>
+          <icosahedronGeometry args={[2.6, 1]} />
+          <meshBasicMaterial color="#F59E0B" wireframe transparent opacity={0.14} toneMapped={false} />
+        </mesh>
+
+        {/* Inner secondary shell */}
+        <mesh rotation={[Math.PI / 5, Math.PI / 4, 0]}>
+          <octahedronGeometry args={[0.9, 0]} />
+          <meshBasicMaterial color="#FCD34D" wireframe transparent opacity={0.22} toneMapped={false} />
+        </mesh>
+
+        {/* Point-light glow on core */}
+        <pointLight color="#F59E0B" intensity={1.8} distance={6} decay={2} />
+      </Float>
+    </group>
+  );
+}
+
 function MouseTracker({ mouseRef }) {
   const setPan = useAudioStore((s) => s.setPan);
   useEffect(() => {
@@ -190,15 +299,17 @@ function Scene({ mouseRef }) {
   return (
     <>
       <color attach="background" args={['#05050A']} />
+      <ambientLight intensity={0.18} />
       <Nebula mouseRef={mouseRef} />
       <StarField mouseRef={mouseRef} />
+      <DesktopHero mouseRef={mouseRef} />
       <Sparkles
-        count={LOW_POWER ? 60 : 120}
-        size={1.1}
-        speed={0.3}
+        count={LOW_POWER ? 60 : 140}
+        size={1.25}
+        speed={0.32}
         color="#F59E0B"
         scale={[28, 16, 14]}
-        opacity={0.85}
+        opacity={0.9}
       />
       <GodRayBeacon />
       {!LOW_POWER && (

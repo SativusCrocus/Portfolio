@@ -62,12 +62,11 @@ export function Terminal() {
   const playSound = useAudioStore((s) => s.playSound);
   const openWindow = useWindowStore((s) => s.open);
 
-  const [history, setHistory] = useState(() =>
-    BANNER.map((t) => ({ kind: 'dim', text: t }))
-  );
+  const [history, setHistory] = useState([]);
   const [input, setInput] = useState('');
   const [cmdHistory, setCmdHistory] = useState([]);
   const [cursor, setCursor] = useState(-1);
+  const [booting, setBooting] = useState(true);
   const inputRef = useRef(null);
   const endRef = useRef(null);
 
@@ -79,8 +78,27 @@ export function Terminal() {
     setHistory((prev) => [...prev, ...(Array.isArray(lines) ? lines : [lines])]);
   }, []);
 
+  // Boot typing animation — reveals banner line by line, then focuses input
+  useEffect(() => {
+    let cancelled = false;
+    let i = 0;
+    const step = () => {
+      if (cancelled) return;
+      if (i >= BANNER.length) {
+        setBooting(false);
+        inputRef.current?.focus();
+        return;
+      }
+      setHistory((prev) => [...prev, { kind: 'dim', text: BANNER[i] }]);
+      i++;
+      setTimeout(step, 55);
+    };
+    // small initial delay for cinematic feel
+    const initial = setTimeout(step, 120);
+    return () => { cancelled = true; clearTimeout(initial); };
+  }, []);
+
   const focus = () => inputRef.current?.focus();
-  useEffect(() => { focus(); }, []);
 
   const runCommand = useCallback(
     (raw) => {
@@ -260,23 +278,26 @@ export function Terminal() {
         {history.map((line, i) => (
           <Line key={i} kind={line.kind} text={line.text} />
         ))}
-        <div className="flex items-center gap-1.5 mt-0.5">
-          <span className="text-amber">sc@crocus-os ~ $</span>
-          <input
-            ref={inputRef}
-            type="text"
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            onKeyDown={onKeyDown}
-            autoFocus
-            spellCheck={false}
-            autoComplete="off"
-            autoCapitalize="off"
-            autoCorrect="off"
-            className="flex-1 min-w-0 bg-transparent border-none outline-none text-amber placeholder-amber/30"
-            aria-label="Terminal input"
-          />
-        </div>
+        {!booting && (
+          <div className="flex items-center gap-1.5 mt-0.5">
+            <span className="text-amber">sc@crocus-os ~ $</span>
+            <input
+              ref={inputRef}
+              type="text"
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              onKeyDown={onKeyDown}
+              autoFocus
+              spellCheck={false}
+              autoComplete="off"
+              autoCapitalize="off"
+              autoCorrect="off"
+              className="flex-1 min-w-0 bg-transparent border-none outline-none text-amber placeholder-amber/30"
+              aria-label="Terminal input"
+            />
+            <span className="inline-block w-[7px] h-[13px] bg-amber animate-pulse-amber" aria-hidden="true" />
+          </div>
+        )}
         <div ref={endRef} />
       </div>
     </div>
