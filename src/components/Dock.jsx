@@ -149,7 +149,7 @@ export function Dock() {
       className="fixed left-1/2 -translate-x-1/2 bottom-4 z-40 no-select"
     >
       <div
-        className="relative flex items-end gap-3 px-3 pt-3 pb-2 rounded-2xl glass-strong glass-sheen"
+        className="relative flex items-end gap-2 sm:gap-3 px-3 pt-3 pb-2 rounded-2xl glass-strong glass-sheen"
         style={{
           boxShadow:
             '0 24px 60px rgba(0,0,0,0.8), 0 0 0 1px rgba(167,139,250,0.25), inset 0 1px 0 rgba(255,255,255,0.14)',

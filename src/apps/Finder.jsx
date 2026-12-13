@@ -1,3 +1,4 @@
+import { projects } from '../projects';
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { useAudioStore } from '../stores/useAudioStore';
@@ -8,14 +9,7 @@ import { useAnimatedCount } from '../hooks/useAnimatedCount';
 const GITHUB_USER = 'SativusCrocus';
 const GITHUB_API = `https://api.github.com/users/${GITHUB_USER}/repos?per_page=100&sort=updated`;
 
-const FALLBACK_REPOS = [
-  { name: 'sativuscrocus-os',    description: 'Deep-space portfolio OS (this).',        language: 'JavaScript',  stargazers_count: 28, forks_count: 4,  html_url: `https://github.com/${GITHUB_USER}/sativuscrocus-os`,    homepage: '' },
-  { name: 'nebula-glsl',         description: 'fBm nebula shader kit.',                  language: 'GLSL',        stargazers_count: 17, forks_count: 2,  html_url: `https://github.com/${GITHUB_USER}/nebula-glsl`,         homepage: '' },
-  { name: 'spatial-audio-hooks', description: 'React hooks for spatial audio.',           language: 'TypeScript',  stargazers_count: 12, forks_count: 1,  html_url: `https://github.com/${GITHUB_USER}/spatial-audio-hooks`, homepage: '' },
-  { name: 'starfield-r3f',       description: 'Parallax R3F starfield with god rays.',    language: 'TypeScript',  stargazers_count: 9,  forks_count: 0,  html_url: `https://github.com/${GITHUB_USER}/starfield-r3f`,       homepage: '' },
-  { name: 'tone-ambient-engine', description: 'Procedural ambient drone + wind engine.',  language: 'TypeScript',  stargazers_count: 7,  forks_count: 0,  html_url: `https://github.com/${GITHUB_USER}/tone-ambient-engine`, homepage: '' },
-  { name: 'gsap-dock',           description: 'Apple-style magnifying dock (React).',     language: 'TypeScript',  stargazers_count: 14, forks_count: 2,  html_url: `https://github.com/${GITHUB_USER}/gsap-dock`,           homepage: '' },
-];
+const FALLBACK_REPOS = projects.map(p => ({name: p.name, description: p.summary, html_url: p.url}));
 
 const LANGUAGE_COLORS = {
   JavaScript: '#F7DF1E',

@@ -85,10 +85,10 @@ export function FileWindow({ payload }) {
             </span>
           )}
           <span className="inline-flex items-center gap-1 text-[11px] text-amber/70 font-mono tracking-wider">
-            ★ {repo.stargazers_count ?? 0}
+            ★ {repo.stargazers_count ?? "—"}
           </span>
           <span className="inline-flex items-center gap-1 text-[11px] text-amber/70 font-mono tracking-wider">
-            ⑂ {repo.forks_count ?? 0}
+            ⑂ {repo.forks_count ?? "—"}
           </span>
           {repo.open_issues_count != null && (
             <span className="inline-flex items-center gap-1 text-[11px] text-amber/60 font-mono tracking-wider">

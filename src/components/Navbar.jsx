@@ -28,22 +28,6 @@ const CosmosIcon = ({ className = '' }) => (
   </svg>
 );
 
-const SearchIcon = ({ className = '' }) => (
-  <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
-    <circle cx="10.5" cy="10.5" r="6.3" />
-    <path d="M15.4 15.4L20 20" />
-  </svg>
-);
-
-const ControlGridIcon = ({ className = '' }) => (
-  <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
-    <rect x="4"  y="4"  width="6" height="6" rx="1.2" />
-    <rect x="14" y="4"  width="6" height="6" rx="1.2" />
-    <rect x="4"  y="14" width="6" height="6" rx="1.2" />
-    <rect x="14" y="14" width="6" height="6" rx="1.2" fill="currentColor" opacity="0.35" />
-  </svg>
-);
-
 const SpeakerOnIcon = ({ className = '' }) => (
   <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <path d="M4 9v6h3.5L13 19V5L7.5 9H4Z" fill="currentColor" fillOpacity="0.35" />
@@ -130,10 +114,10 @@ export function Navbar() {
       }}
     >
       <div className="flex items-center gap-3">
-        <span className="inline-flex text-amber glow-amber">
+        <a href="/" className="text-amber-glow">← Portfolio</a><span className="hidden sm:inline-flex text-amber glow-amber">
           <CosmosIcon className="w-[14px] h-[14px]" />
         </span>
-        <span className="font-heading font-semibold text-[11px] tracking-[0.18em] uppercase text-amber text-glow">
+        <span className="hidden sm:block font-heading font-semibold text-[11px] tracking-[0.18em] uppercase text-amber text-glow">
           SativusCrocus&nbsp;OS
         </span>
         <span className="hidden sm:inline text-amber/40">·</span>
@@ -143,13 +127,6 @@ export function Navbar() {
       </div>
 
       <div className="flex items-center gap-3">
-        <NavIconButton label="Search">
-          <SearchIcon className="w-[14px] h-[14px]" />
-        </NavIconButton>
-
-        <NavIconButton label="Control Center">
-          <ControlGridIcon className="w-[14px] h-[14px]" />
-        </NavIconButton>
 
         <NavIconButton
           label={isMuted ? 'Unmute audio' : 'Mute audio'}
@@ -161,7 +138,7 @@ export function Navbar() {
             : <SpeakerOnIcon className="w-[15px] h-[15px]" />}
         </NavIconButton>
 
-        <span className="text-amber/55 uppercase" aria-label="date">
+        <span className="hidden sm:inline text-amber/55 uppercase" aria-label="date">
           {formatDate(now)}
         </span>
         <span

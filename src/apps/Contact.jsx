@@ -3,7 +3,7 @@ import gsap from 'gsap';
 import { useAudioStore } from '../stores/useAudioStore';
 
 const PARTICLE_COUNT = 24;
-const CONTACT_EMAIL = 'toyinatawewe@gmail.com';
+import { email as CONTACT_EMAIL } from '../projects';
 
 function FieldLabel({ children }) {
   return (

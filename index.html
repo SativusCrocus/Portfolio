@@ -2,44 +2,134 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=2" />
-    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png?v=2" />
-    <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png?v=2" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
-    <link rel="mask-icon" href="/favicon.svg?v=2" color="#A78BFA" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#0B0620" />
-
-    <title>SativusCrocus OS — Liquid Glass Developer Portfolio</title>
-    <meta name="description" content="A cinematic Liquid Glass OS portfolio for SativusCrocus — protocol engineer across Bitcoin, Solana, Base, and Ethereum. R3F rendering, procedural audio, GSAP physics." />
-    <meta name="author" content="SativusCrocus" />
-
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="SativusCrocus OS" />
-    <meta property="og:description" content="Liquid Glass portfolio OS. Protocol engineering across Bitcoin, Solana, Base, and Ethereum. Verifiable systems, ZK, real-time rendering, and procedural audio." />
-    <meta property="og:url" content="https://sativuscrocus-os.vercel.app" />
-    <meta property="og:image" content="/favicon.svg" />
-
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="SativusCrocus OS" />
-    <meta name="twitter:description" content="Liquid Glass portfolio OS — R3F, Tone.js, GSAP. Built by a protocol engineer." />
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap"
-      rel="stylesheet"
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#090911" />
+    <title>SativusCrocus — Protocol Engineer</title>
+    <meta
+      name="description"
+      content="Explore SativusCrocus projects in network security, payment integrity and data pipelines, with engineering notes and public source code."
     />
+    <link rel="icon" href="/favicon.svg" />
+    <meta property="og:title" content="SativusCrocus — Protocol Engineer" />
+    <meta
+      property="og:description"
+      content="Open-source tools for tracing network traffic, verifying payments and moving clinical data."
+    />
+    <meta property="og:url" content="https://sativuscrocus-os.vercel.app/" />
+    <meta
+      property="og:image"
+      content="https://sativuscrocus-os.vercel.app/preview.png"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="/src/portfolio.css" />
   </head>
-  <body>
-    <div id="root"></div>
-    <noscript>
-      <p style="color:#DDD6FE;background:#0B0620;padding:2rem;font-family:monospace;">
-        SativusCrocus OS requires JavaScript. Please enable scripts, then return.
-      </p>
-    </noscript>
-    <script type="module" src="/src/main.jsx"></script>
+  <body id="top">
+    <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+      <symbol id="arrow" viewBox="0 0 24 24">
+        <path d="M5 19 19 5M5 5h14v14" />
+      </symbol>
+      <symbol id="screen" viewBox="0 0 24 24">
+        <rect x="2" y="3" width="20" height="14" rx="3" />
+        <path d="M12 17v4m-5 0h10" />
+      </symbol>
+      <symbol id="flower" viewBox="0 0 40 40">
+        <g fill="currentColor" stroke="none">
+          <path d="M20 1Q5 16 20 32Q35 16 20 1" />
+          <path d="M1 10Q1 33 19 37Q17 17 1 10M39 10Q39 33 21 37Q23 17 39 10" />
+        </g>
+      </symbol>
+    </svg>
+    <header>
+      <a class="brand" href="#top"
+        ><svg><use href="#flower" /></svg>SativusCrocus</a
+      >
+      <nav aria-label="Main">
+        <a href="#work">Projects</a><a href="#about">About</a
+        ><a href="#contact">Contact</a>
+      </nav>
+      <a class="desktop" href="/desktop.html"
+        ><svg><use href="#screen" /></svg>Desktop OS</a
+      >
+    </header>
+    <main>
+      <section class="hero">
+        <div class="intro">
+          <div class="location mono"><i></i>United Kingdom <time></time></div>
+          <h1>Protocol<br /><span>Engineer.</span></h1>
+          <p>
+            I build tools that make systems easier to verify, from the
+            connections an app makes to the payments a team approves.
+          </p>
+          <div class="actions">
+            <a class="primary" href="#work"
+              >Explore projects <svg><use href="#arrow" /></svg
+            ></a>
+            <a href="https://github.com/SativusCrocus"
+              >GitHub <svg><use href="#arrow" /></svg
+            ></a>
+          </div>
+        </div>
+        <figure>
+          <canvas aria-hidden="true"></canvas>
+          <figcaption class="mono">
+            <button type="button" aria-label="Pause animation">Ⅱ</button> Fig.
+            01 &nbsp; / &nbsp; Trefoil knot
+          </figcaption>
+        </figure>
+      </section>
+      <section id="work">
+        <div class="heading">
+          <h2>Selected projects</h2>
+          <a href="https://github.com/SativusCrocus?tab=repositories"
+            >All repositories <svg><use href="#arrow" /></svg
+          ></a>
+        </div>
+        <div class="grid"></div>
+        <noscript
+          >Browse the projects using the All repositories link above.</noscript
+        >
+      </section>
+      <section id="about">
+        <h2>About me</h2>
+        <div>
+          <p>
+            I’m a UK-based protocol engineer working under the name
+            SativusCrocus. My work spans Bitcoin, distributed identity and the
+            everyday systems that move money and data.
+          </p>
+          <p>
+            I start with a practical question. If a payment changes, a message
+            goes missing or a service connects to a new host, what evidence can
+            the person investigating it actually see?
+          </p>
+          <a href="/desktop.html"
+            ><svg><use href="#screen" /></svg> Explore my interactive desktop
+            <svg><use href="#arrow" /></svg
+          ></a>
+        </div>
+      </section>
+      <section id="contact">
+        <h2>Get in touch</h2>
+        <a class="mail" href="mailto:toyinatawewe@gmail.com"
+          >toyinatawewe@gmail.com <svg><use href="#arrow" /></svg
+        ></a>
+      </section>
+    </main>
+    <footer>© SativusCrocus <a href="#top">Back to top ↑</a></footer>
+    <dialog aria-labelledby="project-name">
+      <form method="dialog"><button aria-label="Close">×</button></form>
+      <small class="mono"></small>
+      <h2 id="project-name"></h2>
+      <h3>The problem</h3>
+      <p></p>
+      <h3>How it works</h3>
+      <p></p>
+      <h3>What to check</h3>
+      <p></p>
+      <a class="primary"
+        >View source on GitHub <svg><use href="#arrow" /></svg
+      ></a>
+    </dialog>
+    <script type="module" src="/src/portfolio.js"></script>
   </body>
 </html>

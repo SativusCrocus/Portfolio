@@ -1,3 +1,4 @@
+import { projects } from '../projects';
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { useAudioStore } from '../stores/useAudioStore';
@@ -18,56 +19,7 @@ const SKILLS = {
   Tooling: ['Git', 'GitHub Actions', 'Vercel', 'Docker', 'pnpm'],
 };
 
-const PROJECTS = [
-  {
-    name: 'AletheiaProtocol',
-    summary:
-      'Permissionless validity ledger for scientific claims on Base Sepolia. ForgeGuard: ZK-proven exploit challenges, sandboxed mirage instances, security attestation minting.',
-    stack: ['TypeScript', 'Solidity', 'ZK', 'Base'],
-    url: 'https://github.com/SativusCrocus/AletheiaProtocol',
-    live: 'https://aletheia-protocol.vercel.app',
-  },
-  {
-    name: 'ARC-Protocol',
-    summary:
-      'Bitcoin-native identity, provenance, and economic settlement for autonomous AI agents. BIP-340 Schnorr · immutable inscriptions · Lightning settlement.',
-    stack: ['TypeScript', 'Bitcoin', 'Lightning'],
-    url: 'https://github.com/SativusCrocus/ARC-Protocol',
-    live: 'https://arc-protocol-six.vercel.app',
-  },
-  {
-    name: 'Inflara',
-    summary:
-      'Purchasing-power flatcoin on Solana, pegged to real CPI/inflation via Pyth — not a fake $1 nominal peg. Open, permissionless, over-collateralized.',
-    stack: ['TypeScript', 'Solana', 'Pyth'],
-    url: 'https://github.com/SativusCrocus/Inflara',
-    live: 'https://inflara.vercel.app',
-  },
-  {
-    name: 'TimeChainWiki',
-    summary:
-      'Local-first alpha engine that ingests whitepapers + on-chain data into a living wiki where every page is anchored to verifiable blockchain reality. Tracks thesis decay.',
-    stack: ['TypeScript', 'IPFS', 'On-chain'],
-    url: 'https://github.com/SativusCrocus/TimeChainWiki',
-    live: 'https://timechainwiki.vercel.app',
-  },
-  {
-    name: 'SkillRoot',
-    summary:
-      'Prove skills with zero-knowledge proofs on Base. 24h fraud-proof window, bonded challengers, auto-finalizing decayed on-chain scores.',
-    stack: ['TypeScript', 'ZK', 'Base'],
-    url: 'https://github.com/SativusCrocus/SkillRoot',
-    live: 'https://app-nine-rho-70.vercel.app',
-  },
-  {
-    name: 'Crocus',
-    summary:
-      'Minimal Nakamoto-style PoW chain (Proof-of-Bloom) with deterministic issuance, JSONL ledger, tiny node + WalletX. Devnet ready.',
-    stack: ['Rust', 'PoW'],
-    url: 'https://github.com/SativusCrocus/crocus',
-    live: null,
-  },
-];
+const PROJECTS = projects;
 
 const DIVIDER = (
   <div className="w-full h-[1px] bg-gradient-to-r from-transparent via-amber/40 to-transparent my-5" />

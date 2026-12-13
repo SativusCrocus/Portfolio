@@ -209,10 +209,10 @@ export function Window({ id, title, icon, children }) {
       }}
       className="absolute glass rounded-xl overflow-hidden flex flex-col will-change-transform"
       style={{
-        left: win.maximized ? 0 : win.x,
-        top: win.maximized ? 28 : win.y,
-        width: win.maximized ? '100vw' : win.width,
-        height: win.maximized ? 'calc(100vh - 108px)' : win.height,
+        left: win.maximized ? 0 : `clamp(0px, ${win.x}px, 100vw - min(100vw, ${win.width}px))`,
+        top: win.maximized ? 28 : `clamp(28px, ${win.y}px, 100dvh - 96px - min(100dvh - 124px, ${win.height}px))`,
+        width: win.maximized ? '100vw' : `min(100vw, ${win.width}px)`,
+        height: win.maximized ? 'calc(100vh - 124px)' : `min(100dvh - 124px, ${win.height}px)`,
         zIndex: win.zIndex,
         boxShadow: isActive ? ACTIVE_SHADOW : REST_SHADOW,
         transition: 'box-shadow 0.2s ease-out',

@@ -1,3 +1,4 @@
+import { projects } from '../projects';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useAudioStore } from '../stores/useAudioStore';
 import { useWindowStore } from '../stores/useWindowStore';
@@ -19,15 +20,7 @@ const BUILTIN_COMMANDS = [
   'open', 'stack', 'clear', 'echo', 'date', 'neofetch',
 ];
 
-const PROJECT_LIST = [
-  { name: 'AletheiaProtocol', note: 'ZK validity ledger · Base' },
-  { name: 'ARC-Protocol',      note: 'Bitcoin-native AI-agent identity' },
-  { name: 'Inflara',           note: 'CPI-pegged flatcoin · Solana' },
-  { name: 'TimeChainWiki',     note: 'On-chain-anchored living wiki' },
-  { name: 'SkillRoot',         note: 'ZK-proven skills on Base' },
-  { name: 'crocus',            note: 'PoW chain · Rust' },
-  { name: 'sativuscrocus-os',  note: 'This portfolio OS' },
-];
+const PROJECT_LIST = projects.map(p => ({name: p.name, note: p.summary}));
 
 const STACK_LINES = [
   'languages  TypeScript · Rust · Python · Solidity · JavaScript · Bash',
