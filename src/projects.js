@@ -1,5 +1,5 @@
 export const profile = 'https://github.com/SativusCrocus';
-export const email = 'toyinatawewe@gmail.com';
+export const email = 'sulaimanbaloguny@gmail.com';
 
 export const projects = [
   {
