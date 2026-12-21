@@ -1,0 +1,43 @@
+name: Portfolio CI
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Check both built entry points and script assets
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict'
+          import { readFileSync, statSync } from 'node:fs'
+          import { resolve } from 'node:path'
+          const dist = resolve('dist')
+          for (const page of ['index.html', 'desktop.html']) {
+            const html = readFileSync(resolve(dist, page), 'utf8')
+            assert.match(html, /<title>[^<]+<\/title>/)
+            const scripts = [...html.matchAll(/<script\b[^>]*\bsrc="(\/assets\/[^"]+)"[^>]*>/g)]
+            assert.ok(scripts.length > 0, page + ' missing bundled script')
+            for (const [, src] of scripts) {
+              const asset = resolve(dist, '.' + src)
+              assert.ok(asset.startsWith(dist + '/assets/'))
+              assert.ok(statSync(asset).size > 0, src + ' missing or empty')
+            }
+            console.log(page + ' built with local script assets')
+          }
+          NODE
