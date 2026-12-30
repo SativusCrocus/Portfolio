@@ -69,3 +69,72 @@ drawKnot(
   document.querySelector('canvas'),
   document.querySelector('figure button'),
 );
+
+const PRODUCT_META = {
+  bridgediff: 'BridgeDiff (£499 reconciliation workshop)',
+  ratiobank: 'RatioBank (£299 two-site review)',
+  batchseal: 'BatchSeal (Founding Pro — $199/yr proposed)',
+  'bill-diff': 'Bill-Diff (£199 supplier invoice review)',
+  stackdna: 'StackDNA (£499 cloud egress review)',
+  zeroleak: 'ZeroLeak (£199 recurring cost workshop)',
+  permitguard: 'PermitGuard (£499 permissions workshop)',
+  'arc-assurance': 'ARC Assurance (Agent assurance pilot)',
+  threadtelemetry: 'ThreadTelemetry (Robotics research pilot)',
+  voidlock: 'VoidLock (Housing team software pilot)',
+};
+
+const productSelect = document.getElementById('contact-product');
+const contactMail = document.getElementById('contact-mail');
+const contactTag = document.getElementById('contact-tag');
+
+function syncContactProduct(slug) {
+  const clean = slug && PRODUCT_META[slug] ? slug : '';
+  if (productSelect) productSelect.value = clean;
+  if (contactTag) {
+    if (clean) {
+      contactTag.textContent = 'Enquiry tagged: ' + PRODUCT_META[clean];
+      contactTag.hidden = false;
+    } else {
+      contactTag.textContent = '';
+      contactTag.hidden = true;
+    }
+  }
+  if (contactMail) {
+    if (clean) {
+      const label = PRODUCT_META[clean];
+      const subject = encodeURIComponent(label + ' — Enquiry');
+      const body = encodeURIComponent(
+        'Hello,\n\nI would like to discuss ' +
+          label +
+          '.\n\n(No private payment files, credentials, or personal data attached.)\n',
+      );
+      contactMail.href =
+        'mailto:sulaimanbaloguny@gmail.com?subject=' + subject + '&body=' + body;
+    } else {
+      contactMail.href = 'mailto:sulaimanbaloguny@gmail.com';
+    }
+  }
+}
+
+function readProductParam() {
+  const q = new URLSearchParams(window.location.search).get('product');
+  if (q) return q.trim().toLowerCase();
+  if (window.location.hash.includes('?')) {
+    const hq = new URLSearchParams(window.location.hash.split('?')[1]).get(
+      'product',
+    );
+    if (hq) return hq.trim().toLowerCase();
+  }
+  return '';
+}
+
+const initialProduct = readProductParam();
+syncContactProduct(initialProduct);
+if (productSelect) {
+  productSelect.addEventListener('change', (e) =>
+    syncContactProduct(e.target.value),
+  );
+}
+if (initialProduct && window.location.hash.startsWith('#contact')) {
+  document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+}

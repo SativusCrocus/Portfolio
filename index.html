@@ -21,6 +21,7 @@
       content="https://sativuscrocus-os.vercel.app/preview.png"
     />
     <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://sativuscrocus-os.vercel.app/" />
     <link rel="stylesheet" href="/src/portfolio.css" />
   </head>
   <body id="top">
@@ -109,8 +110,27 @@
         </div>
       </section>
       <section id="contact">
-        <h2>Get in touch</h2>
-        <a class="mail" href="mailto:sulaimanbaloguny@gmail.com"
+        <div class="contact-copy">
+          <h2>Get in touch</h2>
+          <p id="contact-tag" class="mono contact-tag" hidden></p>
+          <label class="contact-select-wrap" for="contact-product">
+            <span>Product enquiry</span>
+            <select id="contact-product" name="product">
+              <option value="">General enquiry</option>
+              <option value="bridgediff">BridgeDiff (£499 reconciliation workshop)</option>
+              <option value="ratiobank">RatioBank (£299 two-site review)</option>
+              <option value="batchseal">BatchSeal (Founding Pro — $199/yr proposed)</option>
+              <option value="bill-diff">Bill-Diff (£199 supplier invoice review)</option>
+              <option value="stackdna">StackDNA (£499 cloud egress review)</option>
+              <option value="zeroleak">ZeroLeak (£199 recurring cost workshop)</option>
+              <option value="permitguard">PermitGuard (£499 permissions workshop)</option>
+              <option value="arc-assurance">ARC Assurance (Agent assurance pilot)</option>
+              <option value="threadtelemetry">ThreadTelemetry (Robotics research pilot)</option>
+              <option value="voidlock">VoidLock (Housing team software pilot)</option>
+            </select>
+          </label>
+        </div>
+        <a id="contact-mail" class="mail" href="mailto:sulaimanbaloguny@gmail.com"
           >sulaimanbaloguny@gmail.com <svg><use href="#arrow" /></svg
         ></a>
       </section>

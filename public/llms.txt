@@ -1,0 +1,19 @@
+# SativusCrocus Portfolio Hub
+
+> UK-based protocol engineer building browser-local compliance, payment integrity, AI assurance, and operational verification tools.
+
+Canonical URL: https://sativuscrocus-os.vercel.app/
+Contact Anchor (supports ?product=<slug>): https://sativuscrocus-os.vercel.app/#contact
+Updated: 2026-12-30
+
+## Live Portfolio Products
+- BridgeDiff: https://bridgediff.vercel.app/ (UK-Nigeria invoice & bank-switch verifier; £499 reconciliation workshop)
+- RatioBank: https://ratiobank.vercel.app/ (UK Early Years staff bank; £299 two-site review)
+- BatchSeal: https://batchseal-inspector-beta.vercel.app/ (Offline UK Bacs Standard 18 / ACH / pain.001 validator; Founding Pro)
+- Bill-Diff: https://bill-diff.vercel.app/ (Zero-ERP vendor invoice overcharge checker; £199 review)
+- StackDNA: https://stackdna-orcin.vercel.app/ (Client-side cloud egress cost calculator; £499 review)
+- ZeroLeak: https://zeroleak-nine.vercel.app/ (Zero-login UK/EU bank statement auditor; £199 workshop)
+- PermitGuard: https://permitguard.vercel.app/ (Non-custodial EVM/SVM & AI-agent firewall; £499 workshop)
+- ARC Assurance: https://arc-assurance.vercel.app/ (UK Sovereign AI MCP JSON-RPC 2.0 interceptor; scoped pilot)
+- ThreadTelemetry: https://threadtelemetry.vercel.app/ (Egocentric robotics hand-motion data studio; scoped pilot)
+- VoidLock: https://voidlock-rho.vercel.app/ (Invite-only UK housing void & placement router; scoped pilot)

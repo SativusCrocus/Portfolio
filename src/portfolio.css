@@ -468,3 +468,31 @@ dialog .primary {
     transition: none !important;
   }
 }
+
+.contact-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.contact-tag {
+  margin: 0;
+  font-size: 13px;
+  color: var(--accent);
+}
+.contact-select-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--dim);
+}
+.contact-select-wrap select {
+  background: #141422;
+  color: var(--ink);
+  border: 1px solid #ffffff35;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font: inherit;
+  max-width: 100%;
+}
